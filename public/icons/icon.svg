@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LUDATOM">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2a1c"/>
+      <stop offset="1" stop-color="#14110d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3c565"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <path d="M256 56 402 122v148c0 92-64 158-146 186-82-28-146-94-146-186V122z" fill="none" stroke="url(#gold)" stroke-width="16"/>
+  <path d="M256 128v208" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M196 196h120" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M256 336l-34 56h68z" fill="url(#gold)"/>
+  <circle cx="256" cy="108" r="20" fill="url(#gold)"/>
+</svg>

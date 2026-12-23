@@ -1,0 +1,26 @@
+{
+  "name": "ludatom-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicativo desktop do LUDATOM (shell Electron da aplicação web).",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.ludatom.desktop",
+    "productName": "LUDATOM",
+    "files": ["main.js", "preload.js", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis"] },
+    "mac": { "target": ["dmg"] },
+    "linux": { "target": ["AppImage"], "category": "Game" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}

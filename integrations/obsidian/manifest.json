@@ -1,0 +1,10 @@
+{
+  "id": "ludatom-sync",
+  "name": "LUDATOM Sync",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Sincroniza notas do cofre com o diário/missões do LUDATOM usando um token revogável.",
+  "author": "LUDATOM",
+  "authorUrl": "https://github.com/",
+  "isDesktopOnly": false
+}

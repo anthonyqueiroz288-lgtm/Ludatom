@@ -1,0 +1,21 @@
+{
+  "name": "LUDATOM — Virtual Tabletop",
+  "short_name": "LUDATOM",
+  "description": "Plataforma universal de RPG de mesa: mapas, tokens, dados, fichas e multiplayer em tempo real. Gratuita.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14110d",
+  "theme_color": "#3a2a1c",
+  "lang": "pt-BR",
+  "categories": ["games", "entertainment", "productivity"],
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Painel", "url": "/app" },
+    { "name": "Biblioteca", "url": "/app/biblioteca" }
+  ]
+}

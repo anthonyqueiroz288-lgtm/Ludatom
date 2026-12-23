@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+/* LUDATOM design tokens — parchment by default, with switchable themes. */
+@theme {
+  --color-parchment: #f5ead6;
+  --color-parchment-soft: #efe1c6;
+  --color-parchment-deep: #e2cda6;
+  --color-ink: #2a2118;
+  --color-ink-soft: #5b4a36;
+  --color-leather: #3a2a1c;
+  --color-leather-light: #5a4230;
+  --color-gold: #c9a227;
+  --color-gold-soft: #e3c565;
+  --color-blood: #7c2d12;
+  --color-moss: #4a5d3a;
+  --color-night: #14110d;
+  --color-night-soft: #1f1a14;
+  --color-panel: #fbf5e9;
+  --color-border: #cbb894;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Theme: midnight (dark) */
+html.theme-night {
+  --color-parchment: #14110d;
+  --color-parchment-soft: #1c1813;
+  --color-parchment-deep: #262019;
+  --color-ink: #efe3c8;
+  --color-ink-soft: #b9a888;
+  --color-panel: #1b1611;
+  --color-border: #3a2f22;
+  --color-leather: #0f0c09;
+  --color-leather-light: #2a2118;
+}
+
+/* Theme: grimoire (arcane purple) */
+html.theme-grimoire {
+  --color-parchment: #1a1526;
+  --color-parchment-soft: #221c33;
+  --color-parchment-deep: #2c2440;
+  --color-ink: #e9e2f7;
+  --color-ink-soft: #b2a5cf;
+  --color-panel: #1f1a2e;
+  --color-border: #3d3157;
+  --color-leather: #120e1c;
+  --color-leather-light: #2a2140;
+  --color-gold: #b39ddb;
+  --color-gold-soft: #d6c7f5;
+}
+
+/* Theme: ember (warm dark red) */
+html.theme-ember {
+  --color-parchment: #1a1210;
+  --color-parchment-soft: #241815;
+  --color-parchment-deep: #30201b;
+  --color-ink: #f5e2d0;
+  --color-ink-soft: #c2a08a;
+  --color-panel: #211614;
+  --color-border: #482e26;
+  --color-leather: #120c0a;
+  --color-leather-light: #2e1e19;
+  --color-gold: #e08b4a;
+  --color-gold-soft: #f0b378;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  /* Subtle parchment grain without extra image requests. */
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(201, 162, 39, 0.07), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(122, 90, 40, 0.08), transparent 50%);
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+@layer components {
+  .panel {
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.7);
+  }
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-parchment-soft);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover:not(:disabled) {
+    background-color: var(--color-parchment-deep);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background-color: var(--color-gold);
+    border-color: color-mix(in srgb, var(--color-gold) 70%, black);
+    color: #221a08;
+    font-weight: 600;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-gold-soft);
+  }
+  .btn-danger {
+    background-color: var(--color-blood);
+    border-color: #5b1f0b;
+    color: #fdeee6;
+  }
+  .btn-ghost {
+    background-color: transparent;
+    border-color: transparent;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-parchment-soft);
+  }
+  .input,
+  .textarea,
+  .select {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-panel);
+    color: var(--color-ink);
+    font-size: 0.9rem;
+  }
+  .input:focus,
+  .textarea:focus,
+  .select:focus {
+    outline: 2px solid color-mix(in srgb, var(--color-gold) 70%, transparent);
+    outline-offset: 1px;
+  }
+  .label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--color-ink-soft);
+    margin-bottom: 0.3rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-parchment-soft);
+    font-size: 0.7rem;
+    color: var(--color-ink-soft);
+    white-space: nowrap;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-parchment);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .chip-active {
+    border-color: var(--color-gold);
+    background-color: color-mix(in srgb, var(--color-gold) 22%, var(--color-panel));
+  }
+  .tab {
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.4rem 0.4rem 0 0;
+    font-size: 0.82rem;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-active {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-gold);
+    background-color: var(--color-parchment-soft);
+  }
+  .ornament {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-border), transparent);
+  }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    padding: 0.5rem 0.8rem;
+    background: var(--color-panel);
+    border: 1px solid var(--color-gold);
+    border-radius: 0.5rem;
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+/* Respect users who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+html[data-reduce-motion="1"] * {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes dice-tumble {
+  0% {
+    transform: rotate(0deg) translateY(0) scale(1);
+  }
+  35% {
+    transform: rotate(160deg) translateY(-26px) scale(1.08);
+  }
+  70% {
+    transform: rotate(300deg) translateY(-6px) scale(0.97);
+  }
+  100% {
+    transform: rotate(360deg) translateY(0) scale(1);
+  }
+}
+.dice-tumble {
+  animation: dice-tumble 0.75s cubic-bezier(0.3, 0.7, 0.4, 1) 1;
+}
